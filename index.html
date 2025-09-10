@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car World</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+
+
+ <style>
+    body{
+        background-color:  #013A42;
+       
+    }
+ </style>
+</head>
+
+<body class="flex flex-col justify-center items-center mt-10 ">
+
+
+
+
+    <h1 class="text-center text-5xl text-blue-600 py-10 text-white">Car World</h1>
+    <div class="flex mt-10 space-x-4">
+
+        <div class="border-2 p-6">
+            <h2 class="text-center text-4xl text-blue-600 pb-6 text-white">Enter Details</h2>
+            <div class="mb-6">
+                <label for="success" class="block mb-2 text-sm font-medium text-green-700 dark:text-gray-500">Car
+                    Brand</label>
+                <input type="text" id="success"
+                    class="bg-red-50 border border-red-500 text-red-900 dark:text-red-400 placeholder-red-700 dark:placeholder-red-500 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block w-full p-2.5 dark:bg-gray-700 dark:border-red-500"
+                    placeholder="Car Brand">
+            </div>
+            <div>
+                <label for="error" class="block mb-2 text-sm font-medium text-red-700 dark:text-red-500">Price</label>
+                <input type="text" id="price"
+                    class="bg-red-50 border border-red-500 text-red-900 placeholder-red-700 text-sm rounded-lg focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 block w-full p-2.5 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500"
+                    placeholder="Price">
+            </div>
+            <div>
+                <label for="error" class="block mb-2 text-sm font-medium text-red-700 dark:text-red-500">Key</label>
+                <input type="text" id="Key"
+                    class="bg-red-50 border border-red-500 text-red-900 placeholder-red-700 text-sm rounded-lg focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 block w-full p-2.5 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500"
+                    placeholder="Key">
+            </div>
+            <div class="pt-6">
+                <button onclick="details(event)" class="border-1 rounded-lg mx-auto block border-green-500 text-white cursor-pointer bg-green-500">Stored
+                    Records</button>
+            </div>
+        </div>
+
+        <div class="border-2 p-6">
+            <div class="">
+                <h2 class="text-center text-4xl text-blue-600 py-8 text-white te">Enter key to Retrieve Item</h2>
+                <label for="error" class="block mb-2 text-sm font-medium text-red-700 dark:text-red-500">Key</label>
+                <input type="text" id="Keys"
+                    class="bg-red-50 border border-red-500 text-red-900 placeholder-red-700 text-sm rounded-lg focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 block w-full p-2.5 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500"
+                    placeholder="Key">
+            </div>
+            <div class="pt-6">
+                <button onclick="retreve()" class="border-1 rounded-lg mx-auto block border-blue-500 text-white cursor-pointer bg-blue-500 ">
+                    Retrieve Records</button>
+            </div>
+            <div id="result" class="text-white">
+
+            </div>
+        </div>
+
+        <div class="border-2 p-6">
+            <div class="">
+                <h2 class="text-center text-4xl text-blue-600 py-8 text-white">Enter key Details</h2>
+                <label for="error" class="block mb-2 text-sm font-medium text-red-700 dark:text-red-500">Key</label>
+                <input type="text" id="error"
+                    class="bg-red-50 border border-red-500 text-red-900 placeholder-red-700 text-sm rounded-lg focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 block w-full p-2.5 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500"
+                    placeholder="Key">
+            </div>
+            <div class="pt-6">
+                <button onclick="remove()" class="border-1 rounded-lg mx-auto block border-red-500 text-white cursor-pointer bg-red-500">
+                    Remove Records</button>
+            </div>
+
+
+        </div>
+
+       
+
+    </div>
+
+         <div class="py-6">
+            <button onclick="clearAll()" class="text-center w-full border-1 border-black text-white text-2xl rounded-lg ">Clear All
+                Records</button>
+        </div>
+
+
+<script>
+
+function details(event) {
+    let Brands = {
+        brand: success.value,
+        price: price.value,
+        key: Key.value,
+    };
+    if (Brands.brand === "" || Brands.price === "" || Brands.key === "") {
+        alert('Please fill the form');
+    } else {
+        localStorage.setItem(Brands.key, JSON.stringify(Brands));
+        alert('Brand added successfully');
+    }
+}
+
+function retreve() {
+    let Data = Keys.value;
+    if (localStorage.getItem(Data)) {
+        let Storeddata = JSON.parse(localStorage.getItem(Data));
+        result.innerHTML = `
+        <div class="card" style="width: 18rem;">
+          <div class="card-header">Car Details</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Brand: ${Storeddata.brand}</li>
+            <li class="list-group-item">Price: ${Storeddata.price}</li>
+            <li class="list-group-item">Key: ${Storeddata.key}</li>
+          </ul>
+        </div>`;
+    } else {
+        alert("Key not found");
+    }
+}
+function remove() {
+    let removeKey = error.value;
+
+    if (localStorage.getItem(removeKey)) {
+        localStorage.removeItem(removeKey);
+        if (Keys.value === removeKey) {
+            result.innerHTML = "";
+        }
+
+        alert("Record removed successfully");
+    } else {
+        alert("Key not found");
+    }
+}
+
+
+
+function clearAll() {
+    localStorage.clear();
+    result.innerHTML = "";
+    alert("All records cleared");
+}
+
+</script>
+</body>
+
+</html>
